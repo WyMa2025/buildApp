@@ -6,6 +6,7 @@ import { loginSchema } from "@/lib/validation/schemas";
 import { checkRateLimit, getRateLimitKey } from "@/lib/rate-limit";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",
