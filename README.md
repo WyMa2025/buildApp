@@ -1,67 +1,126 @@
-# World Cup 2026 — iPhone App
+# KI-Rechnungsassistent
 
-Mobile app for **FIFA World Cup 2026** live scores, group standings, knockout results, and schedule.
+Webbasierter MVP für Selbstständige und kleine Unternehmen in Deutschland zur Verwaltung von Eingangsbelegen und Ausgangsrechnungen mit KI-gestützter Dokumentenanalyse (Mock), Buchhaltungs-Dashboard und CSV/PDF-Export.
 
-Built for iPhone. Install it to your home screen like a native app.
+> **Hinweis:** Diese Anwendung ersetzt keine Steuerberatung. Sie dient als Buchhaltungshilfe.
 
----
+## Funktionen
 
-## Quick start on iPhone (recommended)
+- Beleg-Upload (PDF, JPG, PNG) mit Mock-Dokumentenanalyse
+- Manuelle Prüfung und Bestätigung extrahierter Daten
+- Ausgaben-Kategorisierung (13 Standardkategorien + eigene)
+- Ausgangsrechnungen mit mehrstufigem Editor
+- PDF-Rechnungserstellung (A4)
+- CSV-Export (deutsches Format)
+- Dashboard mit Einnahmen, Ausgaben und offenen Rechnungen
+- Kundenverwaltung
+- Abonnementmodell (Starter/Business/Pro) mit Nutzungslimits
+- DSGVO-Funktionen: Datenexport, Kontolöschung
 
-1. Deploy free on Vercel:  
-   **https://vercel.com/new/clone?repository-url=https://github.com/WyMa2025/buildApp**
-2. Open the deployed URL in **iPhone Safari**
-3. Tap **Share → Add to Home Screen**
+## Tech-Stack
 
-Full step-by-step guide: **[IPHONE-SETUP.md](./IPHONE-SETUP.md)**
+- Next.js 16, React 19, TypeScript, Tailwind CSS
+- PostgreSQL, Prisma ORM
+- Auth.js (Credentials)
+- Zod, React Hook Form
+- PDFKit, Vitest, Playwright
 
----
+## Schnellstart
 
-## Install environment (Mac / PC)
+### Voraussetzungen
+
+- Node.js ≥ 20
+- Docker & Docker Compose
+- npm
+
+### Installation
 
 ```bash
-git clone https://github.com/WyMa2025/buildApp.git
-cd buildApp
-npm run setup
+# 1. Abhängigkeiten installieren
+npm install
+
+# 2. Umgebungsvariablen
+cp .env.example .env
+
+# 3. Datenbank starten
+docker compose up -d
+
+# 4. Migration ausführen
+npx prisma migrate dev --name init
+
+# 5. Seed-Daten erzeugen
+npm run db:seed
+
+# 6. Entwicklungsserver starten
+npm run dev
 ```
 
-This installs dependencies and verifies the build.
+Die Anwendung ist unter [http://localhost:3000](http://localhost:3000) erreichbar.
 
----
+### Demo-Zugangsdaten
 
-## Run locally (same Wi‑Fi as iPhone)
+| Feld | Wert |
+|------|------|
+| E-Mail | `demo@rechnungski.de` |
+| Passwort | `Demo1234!` |
 
-```bash
-npm run iphone
+## Befehle
+
+| Befehl | Beschreibung |
+|--------|-------------|
+| `npm run dev` | Entwicklungsserver starten |
+| `npm run build` | Produktions-Build |
+| `npm run start` | Produktionsserver |
+| `npm run db:migrate` | Prisma-Migration |
+| `npm run db:seed` | Demo-Daten laden |
+| `npm run db:studio` | Prisma Studio |
+| `npm test` | Unit-Tests (Vitest) |
+| `npm run test:e2e` | E2E-Tests (Playwright) |
+
+## Projektstruktur
+
+```
+docs/ARCHITECTURE.md     – Architekturübersicht
+prisma/schema.prisma     – Datenmodell
+src/
+  app/                   – Next.js App Router
+  actions/               – Server Actions
+  components/            – UI-Komponenten
+  lib/                   – Business-Logik
+tests/                   – Vitest Unit-Tests
+e2e/                     – Playwright E2E-Tests
 ```
 
-Then on your iPhone (Safari): `http://YOUR-COMPUTER-IP:3000`
+## Architektur
 
----
+Siehe [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) für Details zu:
 
-## Scripts
+- Mandantentrennung
+- DocumentExtractionProvider (Mock → OCR/KI)
+- StorageProvider (lokal → S3)
+- Abonnement-Limits
+- Sicherheitskonzept
 
-| Command | Description |
-|---------|-------------|
-| `npm run setup` | Install deps + build |
-| `npm run dev` | Start dev server (computer only) |
-| `npm run iphone` | Start server reachable on your Wi‑Fi |
-| `npm run build` | Production build |
-| `npm run start` | Run production server |
+## Produktions-Checkliste
 
----
+Folgende Punkte sind für den Produktivbetrieb noch offen:
 
-## Features
+- [ ] Echten OCR/KI-Anbieter an DocumentExtractionProvider anbinden
+- [ ] S3-kompatiblen Storage implementieren
+- [ ] Stripe-Zahlungsintegration
+- [ ] Rechtskonformer Datenschutzhinweis (Anwalt)
+- [ ] Impressum und AGB
+- [ ] Konfigurierbare Löschfristen
+- [ ] E-Mail-Versand für Rechnungen
+- [ ] Redis-basiertes Rate Limiting
+- [ ] Monitoring & Error Tracking (Sentry)
+- [ ] CI/CD Pipeline
+- [ ] Backup-Strategie für PostgreSQL
+- [ ] HTTPS & Produktions-Domain
+- [ ] Penetrationstest
+- [ ] Barrierefreiheits-Audit (WCAG)
+- [ ] GoBD-Konformitätsprüfung durch Steuerberater
 
-- Live scores with auto-refresh (15s live / 60s otherwise)
-- Group standings (12 groups)
-- Knockout bracket
-- Match schedule
-- PWA support for iPhone home screen
+## Lizenz
 
----
-
-## Tech
-
-- Next.js 16
-- Live data from World Cup 2026 API (with offline fallback)
+Privates MVP-Projekt.
