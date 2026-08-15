@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "World Cup 2026 Results",
+  title: "Surgery Assistant",
   description:
-    "Follow FIFA World Cup 2026 match results, group standings, and knockout scores on your iPhone.",
-  applicationName: "World Cup 2026",
+    "Virtual AI assistant for surgeons — case checklists, step-by-step protocols, and what to do next in the OR.",
+  applicationName: "Surgery Assistant",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "World Cup 2026",
+    title: "Surgery Assistant",
   },
   formatDetection: {
     telephone: false,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/icon.svg",
-    apple: "/apple-touch-icon.png",
+    apple: "/icon.svg",
   },
 };
 
@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#07140f",
+  themeColor: "#0a1628",
 };
 
 export default function RootLayout({
