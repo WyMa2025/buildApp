@@ -1,11 +1,11 @@
 {
-  "name": "World Cup 2026 Results",
-  "short_name": "World Cup",
-  "description": "FIFA World Cup 2026 match results, standings, and knockout scores.",
+  "name": "Surgery Assistant",
+  "short_name": "Surgery",
+  "description": "AI surgical workflow assistant — checklists, protocols, and next-step guidance.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07140f",
-  "theme_color": "#07140f",
+  "background_color": "#0a1628",
+  "theme_color": "#0a1628",
   "orientation": "portrait",
   "icons": [
     {

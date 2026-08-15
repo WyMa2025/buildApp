@@ -1,7 +1,7 @@
 :root {
-  --background: #07140f;
-  --foreground: #f4fbf7;
-  --accent: #22c55e;
+  --background: #0a1628;
+  --foreground: #f1f5f9;
+  --accent: #0ea5e9;
 }
 
 html {
@@ -44,4 +44,8 @@ button {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+input {
+  font: inherit;
 }
